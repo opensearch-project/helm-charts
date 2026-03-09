@@ -8,15 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 ## [Unreleased]
 ### Added
-### Changed
-### Deprecated
-### Removed
-### Fixed
-### Security
----
-## [3.10.0]
-### Added
-- Updated OpenSearch Dashboards appVersion to 3.10.0
+- Added support for gateway API (issue #722)
 ### Changed
 ### Deprecated
 ### Removed
@@ -131,8 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Security
 
-[Unreleased]: https://github.com/opensearch-project/helm-charts/compare/opensearch-dashboards-3.10.0...HEAD
-[3.10.0]: https://github.com/opensearch-project/helm-charts/compare/opensearch-dashboards-3.9.0...opensearch-dashboards-3.10.0
+[Unreleased]: https://github.com/opensearch-project/helm-charts/compare/opensearch-dashboards-3.9.0...HEAD
 [3.9.0]: https://github.com/opensearch-project/helm-charts/compare/opensearch-dashboards-3.8.0...opensearch-dashboards-3.9.0
 [3.8.0]: https://github.com/opensearch-project/helm-charts/compare/opensearch-dashboards-3.7.0...opensearch-dashboards-3.8.0
 [3.7.0]: https://github.com/opensearch-project/helm-charts/compare/opensearch-dashboards-3.6.0...opensearch-dashboards-3.7.0
