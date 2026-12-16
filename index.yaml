@@ -435,6 +435,26 @@ entries:
     - https://github.com/opensearch-project/helm-charts/releases/download/opensearch-3.0.0/opensearch-3.0.0.tgz
     version: 3.0.0
   - apiVersion: v2
+    appVersion: 2.19.9
+    created: "2026-12-16T19:26:10.481075562Z"
+    description: A Helm chart for OpenSearch
+    digest: 4b51c3c7b95eae4e3b831c5c3be03145ba8d6b102f49508c72840b639722e866
+    home: https://opensearch.org
+    maintainers:
+    - name: DandyDeveloper
+    - name: gaiksaya
+    - name: peterzhuamazon
+    - name: prudhvigodithi
+    - name: TheAlgo
+    name: opensearch
+    sources:
+    - https://github.com/opensearch-project/opensearch
+    - https://github.com/opensearch-project/helm-charts
+    type: application
+    urls:
+    - https://github.com/opensearch-project/helm-charts/releases/download/opensearch-2.41.0/opensearch-2.41.0.tgz
+    version: 2.41.0
+  - apiVersion: v2
     appVersion: 2.19.8
     created: "2026-11-25T23:42:47.799402547Z"
     description: A Helm chart for OpenSearch
@@ -5344,4 +5364,4 @@ entries:
     urls:
     - https://github.com/opensearch-project/helm-charts/releases/download/opensearch-dashboards-1.0.3/opensearch-dashboards-1.0.3.tgz
     version: 1.0.3
-generated: "2026-11-25T23:45:00.524085652Z"
+generated: "2026-12-16T19:26:10.479641238Z"
