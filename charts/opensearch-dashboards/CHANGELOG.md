@@ -14,15 +14,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Security
 ---
-## [3.11.0]
-### Added
-- Added Gateway API HTTPRoute support via `gateway.*` values (issue #722)
-### Changed
-### Deprecated
-### Removed
-### Fixed
-### Security
----
 ## [3.10.0]
 ### Added
 - Updated OpenSearch Dashboards appVersion to 3.10.0
