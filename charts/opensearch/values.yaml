@@ -433,12 +433,13 @@ gateway:
   hostnames: []
   #  - chart-example.local
   # rules defines the routing rules. If empty, all traffic is forwarded to the service on httpPort.
+  # Each rule is passed through as-is (matches, filters, ...); backendRefs defaults to the chart service unless the rule has a RequestRedirect filter.
   rules: []
   #  - matches:
   #      - path:
   #          type: PathPrefix
   #          value: /
-  #    backendRefs: []   # Defaults to the opensearch service on httpPort (9200)
+  #    backendRefs: []   # Defaults to the chart service
   #    filters: []
 
 nameOverride: ""

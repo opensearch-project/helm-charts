@@ -8,7 +8,7 @@
 {{- else if .Values.gateway.enabled }}
 {{- if .Values.gateway.hostnames }}
 {{- range .Values.gateway.hostnames }}
-  https://{{ . }}
+  {{ . }}
 {{- end }}
 {{- else }}
   HTTPRoute attached to gateway(s): {{ range .Values.gateway.parentRefs }}{{ .name }}{{ if .namespace }}.{{ .namespace }}{{ end }} {{ end }}

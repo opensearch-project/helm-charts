@@ -8,7 +8,7 @@ metadata:
   labels:
     {{- include "opensearch-dashboards.labels" . | nindent 4 }}
     {{- with .Values.gateway.labels }}
-      {{- toYaml . | nindent 4 }}
+    {{- toYaml . | nindent 4 }}
     {{- end }}
   {{- with .Values.gateway.annotations }}
   annotations:
@@ -16,49 +16,25 @@ metadata:
   {{- end }}
 spec:
   parentRefs:
-    {{- range .Values.gateway.parentRefs }}
-    - name: {{ .name }}
-      {{- if .namespace }}
-      namespace: {{ .namespace }}
-      {{- end }}
-      {{- if .sectionName }}
-      sectionName: {{ .sectionName }}
-      {{- end }}
-      {{- if .port }}
-      port: {{ .port }}
-      {{- end }}
+    {{- if not .Values.gateway.parentRefs }}
+    {{- fail "gateway.parentRefs must be set when gateway.enabled is true" }}
     {{- end }}
+    {{- toYaml .Values.gateway.parentRefs | nindent 4 }}
   {{- with .Values.gateway.hostnames }}
   hostnames:
-    {{- range . }}
-    - {{ . | quote }}
-    {{- end }}
+    {{- toYaml . | nindent 4 }}
   {{- end }}
   rules:
-    {{- if .Values.gateway.rules }}
-    {{- range .Values.gateway.rules }}
-    - matches:
-        {{- range .matches }}
-        - path:
-            type: {{ .path.type | default "PathPrefix" }}
-            value: {{ .path.value | default "/" }}
-        {{- end }}
-      backendRefs:
-        {{- if .backendRefs }}
-        {{- toYaml .backendRefs | nindent 8 }}
-        {{- else }}
-        - name: {{ $fullName }}
-          port: {{ $servicePort }}
-        {{- end }}
-      {{- with .filters }}
-      filters:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
+    {{- range (.Values.gateway.rules | default (list dict)) }}
+    {{- $rule := deepCopy . }}
+    {{- $redirect := false }}
+    {{- range $rule.filters }}
+    {{- if eq .type "RequestRedirect" }}{{ $redirect = true }}{{ end }}
     {{- end }}
-    {{- else }}
-    - backendRefs:
-        - name: {{ $fullName }}
-          port: {{ $servicePort }}
+    {{- /* A rule with a RequestRedirect filter must not have backendRefs. */}}
+    {{- if and (not $rule.backendRefs) (not $redirect) }}
+    {{- $_ := set $rule "backendRefs" (list (dict "name" $fullName "port" $servicePort)) }}
+    {{- end }}
+    - {{ toYaml $rule | nindent 6 | trim }}
     {{- end }}
 {{- end }}
-
