@@ -12,6 +12,9 @@ spec:
       port: {{ .port }}
       targetPort: {{ .port }}
       protocol: TCP
+      {{- with .appProtocol }}
+      appProtocol: {{ . | quote }}
+      {{- end }}
   {{- end }}
   selector:
     {{- include "data-prepper.selectorLabels" . | nindent 4 }}
