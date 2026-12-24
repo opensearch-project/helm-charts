@@ -36,8 +36,10 @@ spec:
     protocol: TCP
     name: {{ .Values.service.httpPortName | default "http" }}
     targetPort: {{ .Values.service.port }}
+{{- if .Values.serviceMonitor.enabled }}
   - name: {{ .Values.service.metricsPortName | default "metrics" }}
     protocol: TCP
     port: {{ .Values.service.metricsPort }}
+{{- end }}
   selector:
 {{- include "opensearch-dashboards.selectorLabels" . | nindent 4 }}
