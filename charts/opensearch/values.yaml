@@ -458,14 +458,17 @@ keystore: []
 networkPolicy:
   create: false
   ## Enable creation of NetworkPolicy resources. Only Ingress traffic is filtered for now.
-  ## In order for a Pod to access OpenSearch, it needs to have the following label:
-  ## {{ template "uname" . }}-client: "true"
-  ## Example for default configuration to access HTTP port:
-  ## opensearch-master-http-client: "true"
+  ## The transport port accepts the OpenSearch pods and pods with this label, both only from this namespace:
+  ## {{ template "uname" . }}-transport-client: "true"
   ## Example for default configuration to access transport port:
-  ## opensearch-master-transport-client: "true"
+  ## opensearch-cluster-master-transport-client: "true"
 
   http:
+    ## With false, everything can access the HTTP port. With true, only the OpenSearch pods and pods
+    ## with this label can access it, and only from this namespace (also check your ingress controller):
+    ## {{ template "uname" . }}-http-client: "true"
+    ## Example for default configuration to access HTTP port:
+    ## opensearch-cluster-master-http-client: "true"
     enabled: false
 
 # Deprecated
