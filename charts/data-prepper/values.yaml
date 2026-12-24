@@ -127,7 +127,7 @@ pipelineConfig:
     #   sink:
     #     - stdout: {}
 
-# -- Data Prepper ports
+# -- Data Prepper ports. Each port can optionally set `appProtocol` (for example, `kubernetes.io/h2c`) on the Service.
 ports:
   # -- The port that the source is running on. Default value is 2021. Valid options are between 0 and 65535.
   # https://opensearch.org/docs/latest/data-prepper/pipelines/configuration/sources/http-source/
